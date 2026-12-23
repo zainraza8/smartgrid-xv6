@@ -92,6 +92,19 @@ void            setkilled(struct proc*);
 struct cpu*     mycpu(void);
 struct proc*    myproc();
 void            procinit(void);
+void            grid_init(void);
+int             grid_register_device(char*, int, int);
+int             grid_get_device(int, uint64);
+int             grid_set_state(int, int);
+int             grid_update_usage(int, int);
+int             grid_get_stats(uint64);
+int             grid_set_capacity(int);
+int             grid_shed_load(void);
+int             grid_restore_load(void);
+int grid_get_events(uint64, int);
+int grid_clear_events(void);
+int proc_setpriority(int, int);
+int proc_getpriority(int);
 void            scheduler(void) __attribute__((noreturn));
 void            sched(void);
 void            sleep_prepare(void*);
@@ -129,6 +142,10 @@ char*           safestrcpy(char*, const char*, int);
 int             strlen(const char*);
 int             strncmp(const char*, const char*, uint);
 char*           strncpy(char*, const char*, int);
+
+// sysproc.c
+uint64          sys_grid_register(void);
+
 
 // syscall.c
 void            argint(int, int*);

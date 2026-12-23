@@ -1,4 +1,6 @@
+#include "kernel/grid.h"
 #define SBRK_ERROR ((char *)-1)
+
 
 struct stat;
 
@@ -25,7 +27,18 @@ char *sys_sbrk(int, int);
 int pause(int);
 int uptime(void);
 int sync(void);
-
+int grid_register(char*, int, int);
+int grid_get_device(int, struct grid_device_info*);
+int grid_set_state(int, int);
+int grid_update_usage(int, int);
+int grid_get_stats(struct grid_stats*);
+int grid_set_capacity(int);
+int grid_shed_load(void);
+int grid_restore_load(void);
+int grid_get_events(struct grid_event*, int);
+int grid_clear_events(void);
+int setpriority(int, int);
+int getpriority(int);
 // ulib.c
 int stat(const char *, struct stat *);
 char *strcpy(char *, const char *);

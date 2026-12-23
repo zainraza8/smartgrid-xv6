@@ -21,3 +21,15 @@
 #define SYS_mkdir  20
 #define SYS_close  21
 #define SYS_sync   22
+#define SYS_grid_register 23
+#define SYS_grid_get_device 24
+#define SYS_grid_set_state    25
+#define SYS_grid_update_usage 26
+#define SYS_grid_get_stats    27
+#define SYS_grid_set_capacity  28
+#define SYS_grid_shed_load     29
+#define SYS_grid_restore_load  30
+#define SYS_grid_get_events    31
+#define SYS_grid_clear_events  32
+#define SYS_setpriority 33
+#define SYS_getpriority 34

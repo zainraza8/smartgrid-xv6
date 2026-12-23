@@ -68,7 +68,6 @@ argaddr(int n, uint64 *ip)
 {
   *ip = argraw(n);
 }
-
 // Fetch the nth word-sized system call argument as a null-terminated string.
 // Copies into buf, at most max.
 // Returns string length if OK (not including nul), -1 if error.
@@ -103,6 +102,18 @@ extern uint64 sys_link(void);
 extern uint64 sys_mkdir(void);
 extern uint64 sys_close(void);
 extern uint64 sys_sync(void);
+extern uint64 sys_grid_register(void);
+extern uint64 sys_grid_get_device(void);
+extern uint64 sys_grid_set_state(void);
+extern uint64 sys_grid_update_usage(void);
+extern uint64 sys_grid_get_stats(void);
+extern uint64 sys_grid_set_capacity(void);
+extern uint64 sys_grid_shed_load(void);
+extern uint64 sys_grid_restore_load(void);
+extern uint64 sys_grid_get_events(void);
+extern uint64 sys_grid_clear_events(void);
+extern uint64 sys_setpriority(void);
+extern uint64 sys_getpriority(void);
 
 // An array mapping syscall numbers from syscall.h
 // to the function that handles the system call.
@@ -130,6 +141,18 @@ static uint64 (*syscalls[])(void) = {
   [SYS_mkdir]   = sys_mkdir,
   [SYS_close]   = sys_close,
   [SYS_sync]    = sys_sync,
+[SYS_grid_register] = sys_grid_register,
+[SYS_grid_get_device] = sys_grid_get_device,
+[SYS_grid_set_state] = sys_grid_set_state,
+[SYS_grid_update_usage] = sys_grid_update_usage,
+[SYS_grid_get_stats] =  sys_grid_get_stats,
+[SYS_grid_set_capacity] =  sys_grid_set_capacity,
+[SYS_grid_shed_load] = sys_grid_shed_load,
+[SYS_grid_restore_load] = sys_grid_restore_load,
+[SYS_grid_get_events] = sys_grid_get_events,
+[SYS_grid_clear_events] = sys_grid_clear_events,
+[SYS_setpriority] = sys_setpriority,
+[SYS_getpriority] = sys_getpriority,
   // clang-format on
 };
 

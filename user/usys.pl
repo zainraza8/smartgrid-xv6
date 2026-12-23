@@ -20,7 +20,7 @@ sub entry {
     print " ecall\n";
     print " ret\n";
 }
-	
+
 entry("fork");
 entry("exit");
 entry("wait");
@@ -39,6 +39,18 @@ entry("mkdir");
 entry("chdir");
 entry("dup");
 entry("getpid");
+entry("grid_register");
+entry("grid_get_device");
+entry("grid_set_state");
+entry("grid_update_usage");
+entry("grid_get_stats");
+entry("grid_set_capacity");
+entry("grid_shed_load");
+entry("grid_restore_load");
+entry("grid_get_events");
+entry("grid_clear_events");
+entry("setpriority");
+entry("getpriority");
 entry("sbrk");
 entry("pause");
 entry("uptime");
